@@ -10,3 +10,7 @@ Lo que comparto en Instagram, listo para usar.
 ## Libros
 
 - [7 aprendizajes: "Cómo ganar amigos e influir en las personas"](como-ganar-amigos/): la idea principal del libro de Dale Carnegie y 7 de sus principios.
+
+## Makers
+
+- [Recursos de los reels de @makers_fellowship](makers/): los que se mandan por DM con ManyChat (#web, #cv, #tabla, #libros). No se enlaza desde el inicio.

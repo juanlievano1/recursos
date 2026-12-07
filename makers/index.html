@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos Makers</title>
+<meta name="description" content="Los recursos de los reels de @makers_fellowship, listos para usar.">
+<meta property="og:title" content="Recursos Makers">
+<meta property="og:description" content="Los recursos de los reels de @makers_fellowship, listos para usar.">
+<meta property="og:url" content="https://juanlievano1.github.io/recursos/makers/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: de builder a builder, corto, directo, como el DM que lo trajo aquí
+   IDEA: una tarjeta de recurso que se abre desde un DM de Instagram
+   PICTURE: el recurso mismo (prompt, tabla, libro) como bloque grande, listo para copiar
+   COLOUR and TYPE: marca Makers: negro #0A0A0A, superficies #141414, cian #4DD0E1, degradado menta-lavanda; solo Inter
+   LAYOUT: una columna de lectura en celular, la vista cambia según el #hash de cada palabra clave */
+:root{color-scheme:dark;--bg:#0A0A0A;--s1:#141414;--s2:#1A1A1A;--line:#333;--ink:#fff;--mute:#A0A0A0;--cian:#4DD0E1;--g1:#5FD3A0;--g2:#8C9CF0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,5vw,48px) max(5vw,18px) 56px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:clamp(28px,6vw,48px)}
+.logo{width:34px;height:34px;flex:none}
+.brand{font-weight:600;letter-spacing:-.02em;font-size:18px}
+.brand span{color:var(--mute);font-weight:400}
+.bar{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--g1),var(--g2));margin-bottom:22px;width:72px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:20px;letter-spacing:-.02em;font-weight:600;margin:34px 0 10px}
+p{margin:0 0 14px}
+.lead{color:var(--mute);font-size:17px;max-width:60ch}
+.card{background:var(--s1);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:clamp(18px,4vw,26px);margin:22px 0}
+.prompt{white-space:pre-wrap;font-size:16.5px;line-height:1.6;margin:0 0 16px;color:#EDEDED}
+.prompt mark{background:none;color:var(--cian);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--cian);color:#06222A;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--cian)}
+.tip{border-left:2px solid var(--cian);padding:2px 0 2px 14px;color:#DADADA}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ba div{background:var(--s2);border-radius:14px;padding:14px 16px}
+.ba small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.ba s{color:#ff7a7a}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #262626;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td:last-child{font-weight:600;white-space:nowrap}
+.ai-chatgpt{color:#9FE3C2}.ai-gemini{color:#A9B6F5}.ai-claude{color:var(--cian)}
+.book{display:flex;gap:18px;align-items:flex-start}
+.cover{flex:none;width:84px;height:118px;border-radius:6px 10px 10px 6px;display:flex;align-items:flex-end;padding:10px;font-weight:800;font-size:13px;line-height:1.1;color:#0A0A0A;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.5)}
+.byline{color:var(--mute);margin:0}
+.ideas{padding-left:20px;margin:0}.ideas li{margin-bottom:12px}
+.cta{background:linear-gradient(135deg,rgba(95,211,160,.14),rgba(140,156,240,.14));border:1px solid rgba(140,156,240,.35);border-radius:18px;padding:clamp(20px,4vw,28px);margin-top:44px}
+.cta h3{margin:0 0 8px;font-size:22px;letter-spacing:-.02em;font-weight:600}
+.cta p{color:#D8D8D8}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.more{margin-top:40px}
+.more h4{color:var(--mute);font-weight:500;font-size:14px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{padding:10px 16px;border-radius:999px;background:var(--s1);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.chips a:hover{border-color:var(--cian)}
+.list a{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid #222;color:var(--ink);text-decoration:none}
+.list b{font-weight:600}.list span{color:var(--mute);font-size:15px}
+.kw{flex:none;font-weight:800;color:var(--cian);font-size:15px}
+.foot{color:#6f6f6f;font-size:13px;margin-top:40px}
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+@media(max-width:600px){.ba{grid-template-columns:minmax(0,1fr)}.book{flex-direction:column}td:last-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FD3A0"/><stop offset="1" stop-color="#8C9CF0"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#lg)" stroke-width="3"/><path d="M11 27V16.5c0-1.6 1.3-2.9 2.9-2.9 1.6 0 2.9 1.3 2.9 2.9V27M16.8 16.5c0-1.6 1.3-2.9 2.9-2.9s2.9 1.3 2.9 2.9V27M22.6 16.5c0-1.6 1.3-2.9 2.9-2.9s2.9 1.3 2.9 2.9V27" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="brand">makers <span>· recursos</span></div>
+  </div>
+
+  <!-- INICIO -->
+  <section class="view" id="v-inicio">
+    <div class="bar"></div>
+    <h1>Recursos de los videos de Makers</h1>
+    <p class="lead">Lo que prometimos en los reels de @makers_fellowship, listo para copiar y usar hoy.</p>
+    <nav class="list" aria-label="Recursos">
+      <a href="#web"><div><b>Tu página web con IA</b><br><span>El prompt exacto del video</span></div><span class="kw">WEB</span></a>
+      <a href="#cv"><div><b>Tu hoja de vida con IA</b><br><span>Cambia adjetivos por logros con número</span></div><span class="kw">CV</span></a>
+      <a href="#tabla"><div><b>Una IA para cada tarea</b><br><span>10 tareas y cuál usar en cada una</span></div><span class="kw">TABLA</span></a>
+      <a href="#libros"><div><b>3 libros para empezar</b><br><span>Thiel, Dweck y Carnegie en 5 minutos</span></div><span class="kw">LIBROS</span></a>
+    </nav>
+  </section>
+
+  <!-- WEB -->
+  <section class="view" id="v-web" data-utm="WEB">
+    <div class="bar"></div>
+    <h1>Tu página web en un minuto, sin programar</h1>
+    <p class="lead">Este es el prompt del video. Cópialo, cambia lo que está en cian y pégalo en Claude.</p>
+    <div class="card">
+      <p class="prompt" id="p-web">Hazme una página personal de una sola sección. Soy <mark>[tu nombre]</mark>, <mark>[qué haces en una frase]</mark>. Fondo negro, letra blanca y un color de acento <mark>[color]</mark>. Muestra mis 3 proyectos: <mark>[proyecto 1]</mark>, <mark>[proyecto 2]</mark> y <mark>[proyecto 3]</mark>, cada uno con una línea. Al final, un botón grande de WhatsApp que diga "Escríbeme". Que se vea bien en celular.</p>
+      <button class="btn" data-copy="p-web">Copiar prompt</button>
+    </div>
+    <h2>Así lo haces</h2>
+    <ol class="steps">
+      <li>Entra a <b>claude.ai</b> con tu correo. La cuenta gratis alcanza.</li>
+      <li>Pega el prompt con tus datos. En menos de un minuto ves la página al lado del chat.</li>
+      <li>Si algo no te gusta, pídelo concreto: "el botón más grande", "quita la foto", "ponlo en azul".</li>
+      <li>Dale a <b>Publicar</b> y copia el link. Ya lo puedes poner en tu bio, tu hoja de vida o mandárselo a un cliente.</li>
+    </ol>
+    <p class="tip">El truco no es el prompt: es corregir con palabras simples hasta que quede como la imaginas.</p>
+  </section>
+
+  <!-- CV -->
+  <section class="view" id="v-cv" data-utm="CV">
+    <div class="bar"></div>
+    <h1>Cambia "proactivo" por algo que hiciste</h1>
+    <p class="lead">Pega este prompt en ChatGPT o Claude junto con la oferta de trabajo y tu hoja de vida.</p>
+    <div class="card">
+      <p class="prompt" id="p-cv">Esta es una oferta de trabajo y esta es mi hoja de vida.
+1) Dime qué palabras clave de la oferta no aparecen en mi hoja de vida.
+2) Reescribe mis logros así: verbo de acción + qué hice + resultado medible. Si falta un número, no lo inventes: pregúntamelo.
+3) Quita palabras genéricas como "responsable", "proactivo" o "trabajo en equipo" y cámbialas por pruebas.
+
+OFERTA:
+<mark>[pega aquí la oferta]</mark>
+
+MI HOJA DE VIDA:
+<mark>[pega aquí tu hoja de vida]</mark></p>
+      <button class="btn" data-copy="p-cv">Copiar prompt</button>
+    </div>
+    <h2>La regla</h2>
+    <p>En vez de decir cómo eres, cuenta qué hiciste y qué pasó.</p>
+    <div class="ba">
+      <div><small>Antes</small><s>Persona proactiva y responsable.</s></div>
+      <div><small>Después</small>Propuse vender por WhatsApp en la tienda y las ventas subieron <b style="color:var(--cian)">20 %</b>.</div>
+    </div>
+    <h2>Antes de enviarla</h2>
+    <ol class="steps">
+      <li>Revisa cada número. Tienen que ser tuyos: si la IA se inventó uno, bórralo.</li>
+      <li>Haz una versión por cada oferta. Las palabras clave cambian de una empresa a otra.</li>
+      <li>Léela en voz alta. Si no suena a ti, pídele que lo diga más simple.</li>
+    </ol>
+  </section>
+
+  <!-- TABLA -->
+  <section class="view" id="v-tabla" data-utm="TABLA">
+    <div class="bar"></div>
+    <h1>Una IA para cada tarea</h1>
+    <p class="lead">No hay una mejor. Hay una para cada cosa. Todas estas funcionan con la cuenta gratis.</p>
+    <div class="card" style="padding-inline:clamp(8px,3vw,18px)">
+      <table>
+        <thead><tr><th>Tarea</th><th>Usa</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+    <p class="tip">Prueba esta semana una que no hayas usado nunca, en la tarea donde dice que es buena.</p>
+  </section>
+
+  <!-- LIBROS -->
+  <section class="view" id="v-libros" data-utm="LIBROS">
+    <div class="bar"></div>
+    <h1>3 libros para empezar</h1>
+    <p class="lead">La idea central de cada uno, lo que vale la pena quedarte y un ejercicio para esta semana. Empieza por el que comentaste.</p>
+    <div class="chips" id="libros-nav" style="margin-top:6px"></div>
+    <div id="libros-all"></div>
+  </section>
+  <section class="view" id="v-libro-1" data-utm="LIBRO1"></section>
+  <section class="view" id="v-libro-2" data-utm="LIBRO2"></section>
+  <section class="view" id="v-libro-3" data-utm="LIBRO3"></section>
+
+  <div id="cta"></div>
+  <div class="more" id="more"></div>
+  <p class="foot">Makers · comunidad e incubadora de talento para jóvenes de LATAM · Makers × 30X</p>
+</div>
+
+<script>
+{
+const tabla=[
+ ["Investigar algo con fuentes","ChatGPT (búsqueda)","chatgpt"],
+ ["Pensar una idea en voz alta","ChatGPT (modo voz)","chatgpt"],
+ ["Que critiquen tu idea sin piedad","ChatGPT","chatgpt"],
+ ["Ensayar una entrevista","ChatGPT (modo voz)","chatgpt"],
+ ["Resumir un video de YouTube","Gemini","gemini"],
+ ["Entender un PDF largo","Gemini","gemini"],
+ ["Escribir un texto largo","Claude","claude"],
+ ["Revisar y mejorar un texto","Claude","claude"],
+ ["Hacer un prototipo que funcione","Claude","claude"],
+ ["Armar una presentación","Claude o ChatGPT","claude"]
+];
+document.getElementById('tbl').innerHTML=tabla.map(r=>`<tr><td>${r[0]}</td><td class="ai-${r[2]}">${r[1]}</td></tr>`).join('');
+
+const libros=[
+ {t:"De cero a uno",a:"Peter Thiel, con Blake Masters · 2014",c:"linear-gradient(160deg,#5FD3A0,#4DD0E1)",
+  idea:"Crear algo que no existía vale mucho más que copiar lo que ya funciona.",
+  ideas:["Ir de 0 a 1 es hacer algo nuevo. Ir de 1 a n es copiar y escalar lo que ya existe. Las empresas que cambian las cosas hacen lo primero.",
+   "La competencia te come las ganancias. Mejor empezar por un mercado pequeño que puedas dominar y crecer desde ahí, como Facebook, que empezó solo en Harvard.",
+   "La pregunta del libro: ¿qué verdad importante crees que muy poca gente comparte contigo? Ahí suelen estar las buenas ideas."],
+  ej:"Responde esa pregunta en tres líneas. Si tu respuesta la diría cualquiera, sigue buscando."},
+ {t:"Mindset",a:"Carol Dweck · 2006",c:"linear-gradient(160deg,#8C9CF0,#B9A7F5)",
+  idea:"Tus habilidades no son fijas: crecen con esfuerzo, buenas estrategias y ayuda.",
+  ideas:["Con mentalidad fija, cada error parece una prueba de que no sirves, así que evitas los retos. Con mentalidad de crecimiento, el error es información para la próxima.",
+   "Agrega la palabra \"todavía\": no es \"no sé programar\", es \"no sé programar todavía\".",
+   "En sus estudios, a los niños que elogiaban por inteligentes después evitaban retos difíciles. A los que elogiaban por el esfuerzo y la estrategia los buscaban."],
+  ej:"Escribe una cosa que dejaste porque \"no eres bueno\" y el primer paso pequeño para aprenderla esta semana."},
+ {t:"Cómo ganar amigos e influir sobre las personas",a:"Dale Carnegie · 1936",c:"linear-gradient(160deg,#4DD0E1,#8C9CF0)",
+  idea:"La gente te sigue cuando se siente escuchada, no cuando la convences.",
+  ideas:["No critiques, no condenes, no te quejes. Casi nadie cambia porque lo regañen.",
+   "Interésate de verdad por los demás y recuerda su nombre. Para cada persona su nombre es la palabra más importante.",
+   "Habla de lo que le interesa al otro y déjalo hablar más que tú."],
+  ej:"En tu próxima conversación con alguien que admiras, haz tres preguntas sobre su trabajo antes de hablar de ti."}
+];
+const libroHTML=(b,i,bar)=>`${bar?'<div class="bar"></div>':'<hr id="l'+(i+1)+'" style="border:0;border-top:1px solid #262626;margin:44px 0 30px">'}
+ <div class="book"><div class="cover" style="background:${b.c}">${b.t}</div>
+ <div><h1 style="font-size:clamp(28px,6vw,40px)">${b.t}</h1><p class="byline">${b.a}</p></div></div>
+ <div class="card"><p style="font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0">${b.idea}</p></div>
+ <h2>3 ideas para quedarte</h2><ol class="ideas">${b.ideas.map(x=>`<li>${x}</li>`).join('')}</ol>
+ <h2>Haz esto esta semana</h2><p class="tip">${b.ej}</p>`;
+libros.forEach((b,i)=>{document.getElementById('v-libro-'+(i+1)).innerHTML=libroHTML(b,i,true);});
+document.getElementById('libros-all').innerHTML=libros.map((b,i)=>libroHTML(b,i,false)).join('');
+document.getElementById('libros-nav').innerHTML=libros.map((b,i)=>`<a href="#libro-${i+1}">${b.t.split(' e influir')[0]}</a>`).join('');
+
+const nombres={web:"Página web",cv:"Hoja de vida",tabla:"Tabla de IAs",libros:"3 libros"};
+const views=["inicio","web","cv","tabla","libros","libro-1","libro-2","libro-3"];
+function show(){
+ let h=(location.hash||'').slice(1).toLowerCase();
+ if(h==='01'||h==='1')h='libro-1';if(h==='02'||h==='2')h='libro-2';if(h==='03'||h==='3')h='libro-3';
+ if(!views.includes(h))h='inicio';
+ views.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v===h));
+ const sec=document.getElementById('v-'+h),camp=sec.dataset.utm||'RECURSOS';
+ const url='https://makers.ngo/?utm_source=instagram&utm_medium=manychat&utm_campaign='+camp;
+ document.getElementById('cta').innerHTML=h==='inicio'?'':`<div class="cta"><h3>¿Quieres construir con IA en serio?</h3>
+ <p>El Makers Fellowship es gratis y remoto, para jóvenes de 18 a 25 de LATAM. Construyes un producto real con mentores founders.</p>
+ <div class="row"><a class="btn" href="${url}" target="_blank" rel="noopener">Conoce el Fellowship</a>
+ <a class="btn ghost" href="https://www.instagram.com/makers_fellowship/" target="_blank" rel="noopener">Síguenos en Instagram</a></div></div>`;
+ document.getElementById('more').innerHTML=h==='inicio'?'':`<h4>Más recursos</h4><div class="chips">${Object.keys(nombres).filter(k=>k!==h).map(k=>`<a href="#${k}">${nombres[k]}</a>`).join('')}</div>`;
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-copy]');if(!b)return;
+ const txt=document.getElementById(b.dataset.copy).innerText;
+ try{await navigator.clipboard.writeText(txt);b.textContent='¡Copiado!';}
+ catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecciónalo y copia';}
+ setTimeout(()=>b.textContent='Copiar prompt',2200);
+});
+}
+</script>
+</body>
+</html>
