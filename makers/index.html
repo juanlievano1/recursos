@@ -87,6 +87,7 @@ td:last-child{font-weight:600;white-space:nowrap}
     <nav class="list" aria-label="Recursos">
       <a href="#web"><div><b>Tu página web con IA</b><br><span>El prompt exacto del video</span></div><span class="kw">WEB</span></a>
       <a href="#cv"><div><b>Tu hoja de vida con IA</b><br><span>Cambia adjetivos por logros con número</span></div><span class="kw">CV</span></a>
+      <a href="#editor"><div><b>Claude como tu editor de video</b><br><span>Los 6 pasos y los prompts</span></div><span class="kw">EDITOR</span></a>
       <a href="#tabla"><div><b>Una IA para cada tarea</b><br><span>10 tareas y cuál usar en cada una</span></div><span class="kw">TABLA</span></a>
       <a href="#libros"><div><b>3 libros para empezar</b><br><span>Thiel, Dweck y Carnegie en 5 minutos</span></div><span class="kw">LIBROS</span></a>
     </nav>
@@ -143,6 +144,88 @@ MI HOJA DE VIDA:
     </ol>
   </section>
 
+  <!-- EDITOR -->
+  <section class="view" id="v-editor" data-utm="EDITOR">
+    <div class="bar"></div>
+    <h1>Claude como tu editor de video</h1>
+    <p class="lead">Tú grabas y hablas. Claude corta, pone subtítulos y gráficos. Son 6 pasos y no necesitas saber programar. Lo que está en cian lo cambias tú.</p>
+
+    <h2>Antes de empezar</h2>
+    <p>Necesitas 3 cosas. Claude instala todo lo demás en el paso 3.</p>
+    <div class="card" style="padding-inline:clamp(8px,3vw,18px)"><table>
+      <thead><tr><th>Consigues tú</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td>Un computador (Windows o Mac)</td><td style="font-weight:400;white-space:normal">Ahí viven tus videos y ahí trabaja Claude.</td></tr>
+        <tr><td>Un plan pago de Claude</td><td style="font-weight:400;white-space:normal">Para usar Claude Code. Con el de US$20 al mes alcanza para editar reels.</td></tr>
+        <tr><td>Una cuenta de ElevenLabs</td><td style="font-weight:400;white-space:normal">Pasa tu voz a texto palabra por palabra, para que Claude sepa dónde cortar. Regala créditos al crear la cuenta.</td></tr>
+      </tbody></table></div>
+    <p class="tip">Claude instala video-use (el editor), FFmpeg (cortes y video final) y Remotion (subtítulos y gráficos; gratis para personas, una empresa de 4 o más puede necesitar licencia).</p>
+
+    <h2>1. Abre Claude Code</h2>
+    <ol class="steps">
+      <li>Descarga la app de escritorio en claude.com/download e inicia sesión.</li>
+      <li>Arriba, entra a la pestaña <b>Code</b> y en el entorno escoge <b>Local</b>.</li>
+      <li>En Windows, si te pide Git, descárgalo de git-scm.com, instálalo y vuelve a abrir la app.</li>
+    </ol>
+    <p class="tip">Usa la app, no el navegador: en el navegador Claude trabaja en la nube y no ve los videos de tu computador.</p>
+
+    <h2>2. Crea las carpetas</h2>
+    <p>En el escritorio crea <b>Mis videos</b> y adentro 3 carpetas: <b>crudos</b> (lo que grabas), <b>referencias</b> (reels con la edición que te gusta) y <b>editados</b> (los terminados). En Claude Code escoge Mis videos como carpeta de trabajo.</p>
+
+    <h2>3. Saca tu clave e instala todo</h2>
+    <ol class="steps">
+      <li>En elevenlabs.io entra a Settings, API Keys y dale Create Key. Nómbrala Editor de video.</li>
+      <li>Deja Restrict Key encendido y cambia <b>Speech to Text</b> a Access. Es el paso que más se olvida: sin él falla la transcripción.</li>
+      <li>Copia la clave de una vez, solo se muestra esa vez. Es como una contraseña: no la publiques.</li>
+      <li>Pega este prompt en Claude Code con tu clave y aprueba cada comando que te pida.</li>
+    </ol>
+    <div class="card"><p class="prompt" id="p-ed1">Vas a editar mis reels verticales (1080x1920). Instala y deja funcionando:
+1. video-use: https://github.com/browser-use/video-use (sigue su install.md)
+2. FFmpeg
+3. Remotion, para subtítulos y gráficos
+
+Mi clave de ElevenLabs: <mark>[PEGA TU CLAVE]</mark>
+Guárdala donde diga install.md.
+
+Si falta Python, Node.js o Git, instálalos. Al final dime qué quedó funcionando. No edites nada todavía.</p>
+      <button class="btn" data-copy="p-ed1">Copiar prompt</button></div>
+    <p>Cuando termine, comprueba que todo quedó bien:</p>
+    <div class="card"><p class="prompt" id="p-ed2">Revisa que video-use, FFmpeg, Remotion, Python y Node.js funcionen, y que mi clave de ElevenLabs haya quedado guardada, sin mostrármela. Arregla lo que falle y dime en palabras simples qué arreglaste.</p>
+      <button class="btn" data-copy="p-ed2">Copiar prompt</button></div>
+
+    <h2>4. Enséñale tu estilo</h2>
+    <p>Este paso es el que hace que tus videos se vean bien. Guarda unos 5 reels con la edición que te gusta, mejor de una sola cuenta, en la carpeta referencias.</p>
+    <div class="card"><p class="prompt" id="p-ed3">En referencias/ hay 5 reels con la edición que me gusta.
+Dime qué tienen en común: duración de cada plano, cortes, zooms, subtítulos, gráficos, b-roll, música, efectos y qué pasa en los primeros 3 segundos.
+Pregúntame lo que no tengas claro.
+Cuando te diga que sí, guárdalo como la skill mi-estilo-de-edicion.</p>
+      <button class="btn" data-copy="p-ed3">Copiar prompt</button></div>
+    <p class="tip">Copia el estilo, no el video: no publiques tomas, música ni marca de otra persona.</p>
+
+    <h2>5. Edita tu primer video</h2>
+    <p>Graba en vertical. Si te equivocas, repite la frase y sigue: Claude escoge la mejor toma. Deja el video en crudos, escoge el modelo más potente que te aparezca y pega:</p>
+    <div class="card"><p class="prompt" id="p-ed4">Edita el video que está en crudos/ con video-use y la skill mi-estilo-de-edicion.
+Antes de cortar, muéstrame las tomas, el gancho, los gráficos, el b-roll y la música, y espera mi sí.
+Si no tengo b-roll ni música, busca el b-roll en Pexels y la música en Pixabay.
+Guarda el video final en editados/.</p>
+      <button class="btn" data-copy="p-ed4">Copiar prompt</button></div>
+
+    <h2>6. Corrige y guarda</h2>
+    <p>La primera versión casi nunca sirve. Mírala en el celular y dile qué cambiar con tus palabras, con el segundo exacto si hace falta. Cuando la apruebes, pega esto para que el próximo video salga mejor desde el principio:</p>
+    <div class="card"><p class="prompt" id="p-ed5">Ya lo aprobé. Guarda en la skill mi-estilo-de-edicion todo lo que te corregí en este video, para que el próximo salga así desde el principio. Muéstrame qué agregaste.</p>
+      <button class="btn" data-copy="p-ed5">Copiar prompt</button></div>
+
+    <h2>Correcciones que vale la pena pedir</h2>
+    <div class="card" style="padding-inline:clamp(8px,3vw,18px)"><table>
+      <thead><tr><th>Si pasa esto</th><th>Dile esto</th></tr></thead>
+      <tbody id="ed-fix"></tbody></table></div>
+
+    <h2>Si algo falla</h2>
+    <div class="card"><p class="prompt" id="p-ed6">Algo falló. Lee el último error, explícame en palabras simples qué pasó, arréglalo e inténtalo otra vez. Si necesitas algo de mí, dime exactamente qué.</p>
+      <button class="btn" data-copy="p-ed6">Copiar prompt</button></div>
+    <p class="tip">Si falla la transcripción, casi siempre es el permiso de Speech to Text o que se acabaron los créditos. Si se te acaba el uso de Claude, abre una conversación nueva por video.</p>
+  </section>
+
   <!-- TABLA -->
   <section class="view" id="v-tabla" data-utm="TABLA">
     <div class="bar"></div>
@@ -190,6 +273,17 @@ const tabla=[
 ];
 document.getElementById('tbl').innerHTML=tabla.map(r=>`<tr><td>${r[0]}</td><td class="ai-${r[2]}">${r[1]}</td></tr>`).join('');
 
+const fixes=[
+ ["Las frases casi se pisan","Deja 0,3 segundos de aire entre frases, y menos en las comas."],
+ ["Los zooms marean","Zooms pequeños y suaves, centrados en mi cara. Nunca más de 15 %."],
+ ["Los subtítulos tapan la cara","Bájalos a la altura del pecho y revisa que se lean."],
+ ["El subtítulo no dice lo que suena","Transcribe la voz final y compárala palabra por palabra con los subtítulos."],
+ ["Se nota que estás leyendo","Revisa mis ojos en cada plano. Si miro abajo, cambia de toma o tápalo con b-roll."],
+ ["La voz y la imagen no coinciden","Mide la sincronía del audio en varios puntos, también al final."],
+ ["La música compite con la voz","Déjala 26 dB por debajo de la voz."],
+ ["El b-roll no dice nada","Cada toma tiene que ilustrar la frase que suena encima."]
+];
+document.getElementById('ed-fix').innerHTML=fixes.map(r=>`<tr><td>${r[0]}</td><td style="font-weight:400;white-space:normal">${r[1]}</td></tr>`).join('');
 const libros=[
  {t:"De cero a uno",a:"Peter Thiel, con Blake Masters · 2014",c:"linear-gradient(160deg,#5FD3A0,#4DD0E1)",
   idea:"Crear algo que no existía vale mucho más que copiar lo que ya funciona.",
@@ -220,8 +314,8 @@ libros.forEach((b,i)=>{document.getElementById('v-libro-'+(i+1)).innerHTML=libro
 document.getElementById('libros-all').innerHTML=libros.map((b,i)=>libroHTML(b,i,false)).join('');
 document.getElementById('libros-nav').innerHTML=libros.map((b,i)=>`<a href="#libro-${i+1}">${b.t.split(' e influir')[0]}</a>`).join('');
 
-const nombres={web:"Página web",cv:"Hoja de vida",tabla:"Tabla de IAs",libros:"3 libros"};
-const views=["inicio","web","cv","tabla","libros","libro-1","libro-2","libro-3"];
+const nombres={web:"Página web",cv:"Hoja de vida",tabla:"Tabla de IAs",editor:"Editor de video",libros:"3 libros"};
+const views=["inicio","web","cv","editor","tabla","libros","libro-1","libro-2","libro-3"];
 function show(){
  let h=(location.hash||'').slice(1).toLowerCase();
  if(h==='01'||h==='1')h='libro-1';if(h==='02'||h==='2')h='libro-2';if(h==='03'||h==='3')h='libro-3';

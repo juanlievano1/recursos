@@ -13,4 +13,4 @@ Lo que comparto en Instagram, listo para usar.
 
 ## Makers
 
-- [Recursos de los reels de @makers_fellowship](makers/): los que se mandan por DM con ManyChat (#web, #cv, #tabla, #libros). No se enlaza desde el inicio.
+- [Recursos de los reels de @makers_fellowship](makers/): los que se mandan por DM con ManyChat (#web, #cv, #editor, #tabla, #libros). No se enlaza desde el inicio.
