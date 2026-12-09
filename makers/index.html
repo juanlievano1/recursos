@@ -49,7 +49,9 @@ table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #262626;vertical-align:top}
 th{color:var(--mute);font-weight:500;font-size:14px}
 td:last-child{font-weight:600;white-space:nowrap}
-.ai-chatgpt{color:#9FE3C2}.ai-gemini{color:#A9B6F5}.ai-claude{color:var(--cian)}
+.ai-chatgpt{color:#9FE3C2}.ai-gemini{color:#A9B6F5}.ai-claude{color:var(--cian)}.ai-otra{color:var(--ink)}
+table.mods td:last-child{font-weight:400;white-space:normal}
+table.mods td:first-child{font-weight:600;white-space:normal;width:32%}
 .book{display:flex;gap:18px;align-items:flex-start}
 .cover{flex:none;width:84px;height:118px;border-radius:6px 10px 10px 6px;display:flex;align-items:flex-end;padding:10px;font-weight:800;font-size:13px;line-height:1.1;color:#0A0A0A;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.5)}
 .byline{color:var(--mute);margin:0}
@@ -89,7 +91,7 @@ td:last-child{font-weight:600;white-space:nowrap}
       <a href="#web"><div><b>Tu página web con IA</b><br><span>El prompt exacto del video</span></div><span class="kw">WEB</span></a>
       <a href="#cv"><div><b>Tu hoja de vida con IA</b><br><span>Cambia adjetivos por logros con número</span></div><span class="kw">CV</span></a>
       <a href="#editor"><div><b>Claude como tu editor de video</b><br><span>Los 6 pasos y los prompts</span></div><span class="kw">EDITOR</span></a>
-      <a href="#tabla"><div><b>Una IA para cada tarea</b><br><span>10 tareas y cuál usar en cada una</span></div><span class="kw">TABLA</span></a>
+      <a href="#tabla"><div><b>Todas las IA</b><br><span>Para qué sirve cada una</span></div><span class="kw">TABLA</span></a>
       <a href="#libros"><div><b>3 libros para empezar</b><br><span>Thiel, Dweck y Carnegie en 5 minutos</span></div><span class="kw">LIBROS</span></a>
     </nav>
   </section>
@@ -230,12 +232,20 @@ Guarda el video final en editados/.</p>
   <!-- TABLA -->
   <section class="view" id="v-tabla" data-utm="TABLA">
     <div class="bar"></div>
-    <h1>Una IA para cada tarea</h1>
-    <p class="lead">No hay una mejor. Hay una para cada cosa. Todas estas funcionan con la cuenta gratis.</p>
+    <h1>Todas las IA y para qué sirve cada una</h1>
+    <p class="lead">No hay una mejor. Hay una para cada cosa. Usar la correcta te ahorra horas cada semana.</p>
+    <h2>Las que sirven para casi todo</h2>
     <div class="card" style="padding-inline:clamp(8px,3vw,18px)">
-      <table>
-        <thead><tr><th>Tarea</th><th>Usa</th></tr></thead>
-        <tbody id="tbl"></tbody>
+      <table class="mods">
+        <thead><tr><th>IA</th><th>Para qué es la mejor</th></tr></thead>
+        <tbody id="tbl-gen"></tbody>
+      </table>
+    </div>
+    <h2>Las especialistas</h2>
+    <div class="card" style="padding-inline:clamp(8px,3vw,18px)">
+      <table class="mods">
+        <thead><tr><th>IA</th><th>Para qué es la mejor</th></tr></thead>
+        <tbody id="tbl-esp"></tbody>
       </table>
     </div>
     <p class="tip">Prueba esta semana una que no hayas usado nunca, en la tarea donde dice que es buena.</p>
@@ -260,19 +270,28 @@ Guarda el video final en editados/.</p>
 
 <script>
 {
-const tabla=[
- ["Investigar algo con fuentes","ChatGPT (búsqueda)","chatgpt"],
- ["Pensar una idea en voz alta","ChatGPT (modo voz)","chatgpt"],
- ["Que critiquen tu idea sin piedad","ChatGPT","chatgpt"],
- ["Ensayar una entrevista","ChatGPT (modo voz)","chatgpt"],
- ["Resumir un video de YouTube","Gemini","gemini"],
- ["Entender un PDF largo","Gemini","gemini"],
- ["Escribir un texto largo","Claude","claude"],
- ["Revisar y mejorar un texto","Claude","claude"],
- ["Hacer un prototipo que funcione","Claude","claude"],
- ["Armar una presentación","Claude o ChatGPT","claude"]
+const gen=[
+ ["ChatGPT","La navaja suiza: preguntas rápidas, lluvia de ideas, buscar en internet con fuentes y practicar en voz alta (entrevistas, pitch). Además crea imágenes.","chatgpt"],
+ ["Claude","Escribir y revisar textos largos con buen criterio, y construir: páginas web, prototipos y herramientas que funcionan de verdad.","claude"],
+ ["Gemini","Lo que vive en Google: resume videos de YouTube, lee PDF muy largos y trabaja con Gmail, Drive y Docs.","gemini"],
+ ["Grok","Lo que está pasando ahora: tendencias y conversaciones de X (Twitter) en tiempo real.","otra"],
+ ["Perplexity","Investigar con fuentes: cada respuesta trae los enlaces para verificar.","otra"],
+ ["Copilot","Si trabajas en Word, Excel o PowerPoint: vive dentro de Office.","otra"],
+ ["DeepSeek","Razonamiento y matemáticas paso a paso; buena alternativa para problemas lógicos.","otra"],
+ ["Meta AI","Lo tienes en WhatsApp e Instagram: respuestas rápidas sin salir del chat.","otra"]
 ];
-document.getElementById('tbl').innerHTML=tabla.map(r=>`<tr><td>${r[0]}</td><td class="ai-${r[2]}">${r[1]}</td></tr>`).join('');
+const esp=[
+ ["NotebookLM","Estudiar: le subes tus documentos y responde solo con ellos. También los convierte en un pódcast.","gemini"],
+ ["Gamma","Presentaciones: de una idea a diapositivas listas en minutos.","otra"],
+ ["Canva (IA)","Diseño: posts, flyers y videos cortos con plantillas.","otra"],
+ ["Midjourney","Imágenes con calidad de portada.","otra"],
+ ["ElevenLabs","Voz: narraciones, doblaje y transcripción.","otra"],
+ ["Suno","Música: canciones completas a partir de una descripción.","otra"],
+ ["Cursor o Claude Code","Programar: escribe y arregla código dentro de tu proyecto.","claude"]
+];
+const fila=r=>`<tr><td class="ai-${r[2]}">${r[0]}</td><td>${r[1]}</td></tr>`;
+document.getElementById('tbl-gen').innerHTML=gen.map(fila).join('');
+document.getElementById('tbl-esp').innerHTML=esp.map(fila).join('');
 
 const fixes=[
  ["Las frases casi se pisan","Deja 0,3 segundos de aire entre frases, y menos en las comas."],
